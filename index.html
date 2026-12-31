@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kabur Sebentar</title>
+<meta name="description" content="Suntuk sepulang kerja? Pilih karakter, ketik tujuan, lalu jalan-jalan santai di 10 tempat wisata 3D, dari Bromo sampai Kyoto. Gratis, langsung di browser.">
+<meta name="theme-color" content="#1b2224">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Kabur Sebentar">
+<meta property="og:description" content="Suntuk sepulang kerja? Pilih karakter, ketik tujuan, lalu jalan-jalan santai di 10 tempat wisata 3D, dari Bromo sampai Kyoto. Gratis, langsung di browser.">
+<meta property="og:image" content="/pratinjau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="huruf/huruf.css">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body data-layar="muat">
+<canvas id="dunia" aria-label="Dunia permainan 3D"></canvas>
+
+<main id="awal">
+  <h1>Kabur Sebentar</h1>
+  <p id="muatan">Menyalakan lampu kota…</p>
+  <section class="lembar" id="pilih" aria-label="Pilih karakter">
+    <h2>Siapa yang mau kabur?</h2>
+    <div class="dua" id="gender"></div>
+    <div class="baris"><span>Gaya</span><div class="pil" id="gayaOrang"></div></div>
+    <div class="baris"><span>Baju liburan</span><div class="cat" id="bajuOrang"></div></div>
+    <button class="utama" id="keTujuan">Lanjut pilih tujuan</button>
+  </section>
+  <form class="lembar" id="tujuan" autocomplete="off" hidden>
+    <h2>Mau kabur ke mana?</h2>
+    <div class="ketik"><input id="ketikTujuan" type="text" placeholder="Ketik tempat, misalnya Bromo" aria-label="Tujuan" enterkeyhint="go" maxlength="40"><button class="utama" id="berangkat">Berangkat</button></div>
+    <p id="kabar" role="status"></p>
+    <div class="pil" id="saran"></div>
+    <div class="kaki"><button type="button" class="tipis" id="kembali">Ganti karakter</button><button type="button" class="tipis" id="kejutan">Terserah, kejutkan aku</button></div>
+  </form>
+</main>
+<button id="bukaPaspor" class="bulat awalSaja" aria-label="Buka paspor"></button>
+
+<section id="peta" aria-label="Peta perjalanan">
+  <svg id="petaSvg" aria-hidden="true"></svg>
+  <div class="tiket">
+    <div class="rute"><b>Jakarta</b><i></i><b id="keKota"></b></div>
+    <p id="infoRute"></p><p id="kataJalan" role="status"></p>
+    <button class="utama" id="lewati">Langsung sampai</button>
+  </div>
+</section>
+
+<section id="hud" aria-label="Permainan">
+  <header>
+    <div id="meter"><strong id="namaTempat"></strong><div class="ukur"><i id="isiMeter"></i></div><span id="kataMeter"></span></div>
+    <nav id="alat"></nav>
+  </header>
+  <div id="daftar"></div>
+  <div id="label"></div>
+  <p id="petunjuk"></p>
+  <button id="aksi" class="utama" hidden></button>
+  <div id="stik" aria-hidden="true"><i></i></div>
+  <button id="lompat" class="bulat" aria-label="Lompat"></button>
+  <div id="notif" role="status"></div>
+</section>
+
+<section id="bidik" aria-label="Kamera">
+  <div class="bingkai"></div>
+  <div class="panelBidik"><div class="pil" id="pose"></div><div class="tigaTombol"><button class="tipis putih" id="batalFoto">Batal</button><button id="jepret" aria-label="Jepret"></button><span></span></div></div>
+</section>
+<div id="kilat"></div>
+<div id="gelap"></div>
+<div id="tirai"><div class="lembar" id="isiTirai" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+
+<script type="importmap">{"imports":{"three":"./pustaka/three/three.module.min.js","three/addons/":"./pustaka/three/"}}</script>
+<script type="module">
+// three.js berupa modul; setelah siap, berkas permainan dimuat berurutan sebagai skrip biasa.
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { clone } from 'three/addons/utils/SkeletonUtils.js';
+Object.assign(window, { THREE: T, GLTFLoader, salinRangka: clone });
+for (const f of ['peta.js', 'mesin.js', 'tempat.js', 'permainan.js']) await new Promise((ya, tidak) => { const s = document.createElement('script'); s.src = f; s.onload = ya; s.onerror = tidak; document.body.append(s); });
+</script>
+</body>
+</html>
