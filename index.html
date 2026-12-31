@@ -73,9 +73,12 @@
 <div id="gelap"></div>
 <div id="tirai"><div class="lembar" id="isiTirai" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 
-<!-- Penghitung pengunjung Vercel: tanpa cookie, aktif setelah Analytics dinyalakan di Vercel -->
+<!-- Vercel Web Analytics: tanpa cookie, aktif setelah Analytics dinyalakan di dashboard Vercel -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Vercel Speed Insights: memantau performa situs -->
+<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 <script type="importmap">{"imports":{"three":"./pustaka/three/three.module.min.js","three/addons/":"./pustaka/three/"}}</script>
 <script type="module">
 // three.js berupa modul; setelah siap, berkas permainan dimuat berurutan sebagai skrip biasa.
