@@ -25,6 +25,6 @@ Gamenya tayang di https://kabur-healing.vercel.app. Kalau alamatnya berubah, gan
 - `peta.js`: garis pantai
 - `aset/`, `huruf/`, `pustaka/`: model, tekstur, huruf, three.js
 
-Data pemain (cap dan album) hanya disimpan di browser masing-masing.
+Data pemain (cap dan album) hanya disimpan di browser masing-masing. Jumlah kunjungan dihitung dengan Vercel Web Analytics, tanpa cookie.
 
 Sumber bahan: [LISENSI-ASET.md](LISENSI-ASET.md)
