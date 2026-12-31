@@ -14,7 +14,7 @@ npx serve .
 
 Impor repositori ini di Vercel, pilih Framework Preset "Other", kosongkan Build Command, lalu Deploy. Pengaturannya sudah ada di `vercel.json`.
 
-Setelah alamatnya jadi, ganti `/pratinjau.jpg` pada `og:image` di `index.html` dengan alamat lengkap, supaya gambar muncul saat tautan dibagikan.
+Gamenya tayang di https://kabur-healing.vercel.app. Kalau alamatnya berubah, ganti juga `og:url` dan `og:image` di `index.html`, supaya gambar pratinjau tetap muncul saat tautan dibagikan.
 
 ## Isi
 
